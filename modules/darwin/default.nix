@@ -17,6 +17,8 @@ in
     "flakes"
   ];
 
+  nix.channel.enable = false;
+
   security.pam.services.sudo_local = {
     enable = true;
     touchIdAuth = true;
