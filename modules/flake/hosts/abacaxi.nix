@@ -1,7 +1,7 @@
 { inputs, ... }:
 
 let
-  abacaxi = {
+  abacaxi = { inputs, pkgs, ... }: {
     imports = [
       inputs.self.darwinModules.default
       inputs.self.darwinModules."1password"
@@ -61,10 +61,16 @@ let
         };
       };
 
+      programs.rclone.enable = true;
+
       programs.git.settings.user = {
         name = "Gabriel Soldani";
         email = "gabriel@gabrielsoldani.com";
       };
+
+      home.packages = with pkgs; [
+        restic
+      ];
 
       home.username = "gabriel";
       home.homeDirectory = "/Users/gabriel";
