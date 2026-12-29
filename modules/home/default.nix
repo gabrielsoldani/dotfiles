@@ -57,7 +57,10 @@
   programs.zsh = {
     enable = true;
     autocd = true;
-    history.share = true;
+    history = {
+      path = "\${XDG_STATE_HOME:-$HOME/.local/state}/zsh/.zsh_history";
+      share = true;
+    };
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
