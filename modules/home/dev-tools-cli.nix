@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
   programs.direnv = {
@@ -73,6 +73,22 @@
           "/nix/store/**" = "deny";
         };
       };
+    };
+  };
+
+  programs.gh = {
+    enable = true;
+
+    extensions = with pkgs; [
+      gh-actions-lock
+      gh-stack
+    ];
+
+    gitCredentialHelper.enable = false;
+
+    settings = {
+      git_protocol = "ssh";
+      telemetry = "disabled";
     };
   };
 }
