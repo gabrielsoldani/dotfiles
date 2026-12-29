@@ -21,16 +21,16 @@ jobs:
       matrix: ${{ steps.discover-outputs.outputs.matrix }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
       - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@main
+        uses: DeterminateSystems/nix-installer-action@v23
 
       - name: Enable Magic Nix Cache
-        uses: DeterminateSystems/magic-nix-cache-action@main
+        uses: DeterminateSystems/magic-nix-cache-action@v15
 
       - name: Discover diff outputs
         id: discover-outputs
@@ -56,19 +56,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
       - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@main
+        uses: DeterminateSystems/nix-installer-action@v23
 
       - name: Enable Magic Nix Cache
-        uses: DeterminateSystems/magic-nix-cache-action@main
+        uses: DeterminateSystems/magic-nix-cache-action@v15
 
       - name: Diff output derivation
-        uses: natsukium/nix-diff-action@v1.1.0
+        uses: natsukium/nix-diff-action@v1.2.1
         with:
           mode: diff-only
           comment-strategy: update
@@ -86,7 +86,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Post aggregated diff comment
-        uses: natsukium/nix-diff-action@v1.1.0
+        # Keep this version in sync with diff-only so the artifact formats match.
+        uses: natsukium/nix-diff-action@v1.2.1
         with:
           mode: comment-only
           comment-strategy: update
