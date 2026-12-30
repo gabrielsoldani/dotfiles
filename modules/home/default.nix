@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   programs.home-manager.enable = true;
@@ -132,16 +137,14 @@
     cp = "cp -iv";
     mv = "mv -iv";
     rm = "rm -iv";
-    man = "batman";
   }
   // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
     open = "xdg-open";
   };
 
-  programs.bat = {
-    enable = true;
-    extraPackages = with pkgs.bat-extras; [ batman ];
-  };
+  home.sessionVariables.MANPAGER = "${lib.getExe config.programs.bat.package} --plain --language=man";
+
+  programs.bat.enable = true;
 
   programs.dircolors = {
     enable = true;
